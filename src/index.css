@@ -686,8 +686,13 @@
 
 @media (max-width: 700px) {
   .kollywood-poster-bg img {
-    object-position: center top;
+    object-fit: cover;
+    object-position: left 45%;
+    transform: scale(2.0);
+    transform-origin: right;
   }
+
+  
 
   .kollywood-college-line {
     margin: auto;
