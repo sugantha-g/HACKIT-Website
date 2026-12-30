@@ -1603,7 +1603,7 @@ background-repeat: no-repeat;
 
   /* Keep the description clear of the details */
   #register .registration-ticket > div.absolute.inset-0 > p:nth-of-type(2) {
-    line-height: 2.5 !important;
+    line-height: 1.5 !important;
     font-size: 4px !important;
   }
 
@@ -1611,12 +1611,12 @@ background-repeat: no-repeat;
   #register .registration-ticket-grid > div > span:last-child {
     font-size: 4px !important;
     line-height: -2.25 !important;
-    transform: translateY(17px);
+    transform: translateY(18px);
   }
 }
 @media (max-width: 639px) {
   #register .registration-ticket-grid > div > span:first-child {
-    transform: translateY(18px);
+    transform: translateY(19px);
     display: block;
     font-size: 6px !important;
     line-height: 1 !important;
