@@ -82,7 +82,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
               onClick={onRegisterClick}
               className="hero-register-btn"
             >
-              REGISTER NOW
+              VIEW PS
             </button>
           </CinemaReveal>
 
@@ -102,28 +102,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
                   MARK YOUR CALENDAR
                 </span>
                 <strong className="hero-event-value">
-                  TO BE ANNOUNCED
+                <span>JANUARY</span>
+                <span> 28 & 29th </span> 
                 </strong>
               </div>
             </div>
 
-            <div className="hero-event-cell">
-              <div>
-                <span className="hero-event-label">VENUE</span>
-                <strong className="hero-event-value">
-                  {eventConfig.venue.institution}
-                </strong>
-                <span className="hero-event-sub">
-                  {eventConfig.venue.campusLocation}
-                </span>
-              </div>
-            </div>
+                <div className="hero-event-cell">
+                  <div>
+                    <span className="hero-event-label">VENUE</span>
+                    <strong className="hero-event-value">
+                      MULTI-PURPOSE&nbsp;&nbsp;HALL
+                    </strong>
+                    <span className="hero-event-sub">
+                      SRI VENKATESWARA COLLEGE OF ENGINEERING
+                    </span>
+                  </div>
+                </div>
 
             <div className="hero-event-cell">
               <div>
                 <span className="hero-event-label">PRIZE POOL</span>
                 <strong className="hero-event-value">
-                  TO BE ANNOUNCED
+                  ₹&nbsp;30k
                 </strong>
               </div>
             </div>

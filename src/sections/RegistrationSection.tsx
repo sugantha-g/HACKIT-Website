@@ -25,10 +25,11 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
     >
       {/* Background */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-40 pointer-events-none"
+        className="absolute inset-0 bg-cover bg-center opacity-60 pointer-events-none"
         style={{
           backgroundImage:
             "url('/assets/backgrounds/kollywood-poster-collage1.webp')",
+            backgroundPosition: '50% 85%',
         }}
         aria-hidden="true"
       />

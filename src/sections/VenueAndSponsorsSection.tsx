@@ -1,71 +1,33 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import { CinemaReveal } from '../components/CinemaReveal';
 
 interface Sponsor {
   number: string;
   name: string;
-  category: string;
-  detailLabel: string;
-  detailValue: string;
+  organisation: string;
+  designation?: string;
+  department?: string;
+  batch?: string;
+  logo?: string;
+  logoAlt?: string;
 }
 
-const sponsors: Sponsor[] = [
+const goldenSponsors: Sponsor[] = [
   {
     number: '01',
-    name: "Shanju's Dad",
-    category: 'SPONSOR',
-    detailLabel: 'ADDITIONAL DETAILS',
-    detailValue: 'Information to be added',
+    name: 'Mr. Shanthababu Pandian',
+    organisation: 'S-Square Dot AI',
+    logo: '/assets/sponsors/s-square-dot-ai.webp',
+    logoAlt: 'S-Square Dot AI logo',
   },
   {
     number: '02',
-    name: 'Shantababu',
-    category: 'SPONSOR',
-    detailLabel: 'ADDITIONAL DETAILS',
-    detailValue: 'Information to be added',
-  },
-  {
-    number: '03',
-    name: 'Aravind (AL)',
-    category: 'SPONSOR',
-    detailLabel: 'ADDITIONAL DETAILS',
-    detailValue: 'Information to be added',
-  },
-  {
-    number: '04',
-    name: 'Sanjeev Sriram',
-    category: 'SPONSOR',
-    detailLabel: 'ADDITIONAL DETAILS',
-    detailValue: 'Information to be added',
-  },
-  {
-    number: '05',
-    name: 'Sasi Chander',
-    category: 'ALUMNUS',
-    detailLabel: 'BATCH',
-    detailValue: 'To be updated',
-  },
-  {
-    number: '06',
-    name: 'Vishall',
-    category: 'ALUMNUS',
-    detailLabel: 'BATCH',
-    detailValue: 'To be updated',
-  },
-  {
-    number: '07',
-    name: 'Karthik Sekar',
-    category: 'ALUMNUS',
-    detailLabel: 'BATCH',
-    detailValue: 'To be updated',
-  },
-  {
-    number: '08',
-    name: 'Vishal Athreya',
-    category: 'ALUMNUS',
-    detailLabel: 'BATCH',
-    detailValue: 'To be updated',
+    name: 'Mr. Vishall Imayaveeran',
+    organisation: 'Shri Vari Agro Mill',
+    designation: 'Director',
+    department: 'Information Technology',
+    batch: '2015',
   },
 ];
 
@@ -74,99 +36,107 @@ interface SponsorCardProps {
 }
 
 const SponsorCard: React.FC<SponsorCardProps> = ({ sponsor }) => {
-  const [expanded, setExpanded] = useState(false);
-
   return (
-    <button
-      type="button"
-      aria-expanded={expanded}
-      onClick={() => setExpanded((current) => !current)}
-      className={`
-        group relative w-full min-w-0 min-h-[220px] text-left
-        bg-[#090807]/95 border px-5 py-6 sm:px-6 sm:py-7
-        transition-all duration-300 ease-out
+    <div
+      className="
+        group relative w-full aspect-square min-w-0
+        flex flex-col items-center justify-between
+        overflow-hidden
+        bg-[#090807]
+        border border-[#5B0F18]/80
+        p-5 sm:p-6 lg:p-7
+        transition-all duration-300
         hover:-translate-y-1
-        focus-visible:outline-none focus-visible:ring-2
-        focus-visible:ring-[#E5A93C]
-        ${
-          expanded
-            ? 'border-[#E5A93C]'
-            : 'border-[#5B0F18]/70 hover:border-[#E5A93C]/80'
-        }
-      `}
+        hover:border-[#E5A93C]
+        hover:shadow-[0_0_28px_rgba(229,169,60,0.18)]
+      "
     >
-      <span
-        className={`
-          absolute top-0 left-0 h-[3px] bg-[#E5A93C]
-          transition-all duration-300
-          ${expanded ? 'w-full' : 'w-12 group-hover:w-full'}
-        `}
-      />
+      {/* Inner vintage border */}
+      <div className="absolute inset-[7px] border border-[#E5A93C]/15 pointer-events-none" />
 
-      <div className="flex items-center justify-between gap-2 mb-6">
+      {/* Top gold accent */}
+      <div className="absolute top-0 left-0 w-12 h-[3px] bg-[#E5A93C] transition-all duration-500 group-hover:w-full" />
+
+      {/* Header */}
+      <div className="relative z-10 w-full flex justify-between items-center">
         <span className="font-typewriter text-xs tracking-widest text-[#A83A45]">
           {sponsor.number}
         </span>
 
-        <span className="font-typewriter text-[9px] sm:text-[10px] tracking-wider text-[#C9A15A] uppercase">
-          {sponsor.category}
+        <span className="font-typewriter text-[10px] tracking-[0.2em] text-[#E5A93C] uppercase">
+          GOLD SPONSOR
         </span>
       </div>
 
-      <h4 className="font-cinema-serif font-bold text-lg sm:text-xl lg:text-2xl leading-tight uppercase text-[#F2ECE1] group-hover:text-[#E5A93C] transition-colors duration-300 break-words">
-        {sponsor.name}
-      </h4>
+      {/* Main sponsor information */}
+      <div className="relative z-10 w-full flex flex-col items-center text-center flex-1 justify-center py-5">
 
-      <p className="font-typewriter text-[9px] tracking-wider text-[#C9A15A]/80 mt-4 uppercase">
-        HACKIT 5.0 · SUPPORTER
-      </p>
+        <h4 className="font-cinema-serif font-bold text-xl sm:text-2xl lg:text-[27px] leading-tight uppercase text-[#F2ECE1] max-w-full break-words">
+          {sponsor.name}
+        </h4>
 
-      <div
-        className={`
-          grid transition-all duration-300 ease-in-out
-          ${
-            expanded
-              ? 'grid-rows-[1fr] opacity-100 mt-5'
-              : 'grid-rows-[0fr] opacity-0 mt-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:mt-5 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 group-focus-visible:mt-5'
-          }
-        `}
-      >
-        <div className="overflow-hidden">
-          <div className="border-t border-[#5B0F18]/70 pt-4">
-            <p className="font-typewriter text-[9px] tracking-widest text-[#C9A15A] uppercase mb-2">
-              {sponsor.detailLabel}
+        <div className="flex items-center justify-center gap-3 my-4 w-full">
+          <span className="h-px flex-1 max-w-12 bg-[#8B1E2D]" />
+          <span className="text-[#E5A93C] text-xs">✦</span>
+          <span className="h-px flex-1 max-w-12 bg-[#8B1E2D]" />
+        </div>
+
+        {sponsor.designation && (
+          <p className="font-typewriter text-[10px] sm:text-xs tracking-[0.15em] uppercase text-[#C9A15A] mb-2">
+            {sponsor.designation}
+          </p>
+        )}
+
+        <p className="font-editorial-serif text-base sm:text-lg text-[#F2ECE1] font-medium">
+          {sponsor.organisation}
+        </p>
+
+        {/* Organisation logo */}
+        {sponsor.logo && (
+          <div className="mt-4 w-32 h-16 sm:w-36 sm:h-[72px] bg-[#F2ECE1] rounded-sm p-2 flex items-center justify-center">
+            <img
+              src={sponsor.logo}
+              alt={sponsor.logoAlt || sponsor.organisation}
+              className="w-full h-full object-contain"
+              loading="lazy"
+            />
+          </div>
+        )}
+
+        {/* Alumni details */}
+        {sponsor.department && sponsor.batch && (
+          <div className="mt-4 pt-3 border-t border-[#E5A93C]/25 w-full">
+            <p className="font-typewriter text-[9px] tracking-[0.2em] text-[#C9A15A] uppercase">
+              SVCE ALUMNUS
             </p>
 
-            <p className="font-editorial-serif text-base text-[#F2ECE1]/85">
-              {sponsor.detailValue}
+            <p className="font-editorial-serif text-sm text-[#F2ECE1] mt-2">
+              {sponsor.department}
+            </p>
+
+            <p className="font-typewriter text-xs text-[#E5A93C] mt-1">
+              BATCH {sponsor.batch}
             </p>
           </div>
-        </div>
+        )}
       </div>
 
-      <div className="flex justify-between items-center mt-5 pt-4 border-t border-[#F2ECE1]/10">
-        <span className="font-typewriter text-[9px] tracking-wider text-[#F2ECE1]/35 uppercase">
+      {/* Footer */}
+      <div className="relative z-10 w-full flex justify-between items-center border-t border-[#5B0F18]/60 pt-3">
+        <span className="font-typewriter text-[9px] tracking-wider text-[#F2ECE1]/40 uppercase">
           HACKIT 5.0
         </span>
 
-        <span
-          className={`text-[#E5A93C] text-base transition-transform duration-300 ${
-            expanded ? 'rotate-180' : 'group-hover:translate-y-1'
-          }`}
-        >
-          ↓
-        </span>
+        
       </div>
-    </button>
+    </div>
   );
 };
 
 export const VenueAndSponsorsSection: React.FC = () => {
-  const leftSponsors = sponsors.slice(0, 4);
-  const rightSponsors = sponsors.slice(4, 8);
-
   return (
     <section className="relative overflow-hidden bg-[#070605] text-[#F2ECE1] py-16 sm:py-20 lg:py-24 border-b-4 border-[#5B0F18]">
+
       {/* Background Atmosphere */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -178,6 +148,7 @@ export const VenueAndSponsorsSection: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
+
         {/* Heading */}
         <CinemaReveal variant="pop">
           <div className="text-center mb-10 sm:mb-12 lg:mb-14">
@@ -190,7 +161,7 @@ export const VenueAndSponsorsSection: React.FC = () => {
             </h3>
 
             <p className="font-editorial-serif text-sm sm:text-base text-[#F2ECE1]/60 mt-4">
-              A special acknowledgement to our supporters.
+              A special acknowledgement to our Golden Sponsors.
             </p>
 
             <div className="flex items-center justify-center gap-3 mt-6">
@@ -201,30 +172,31 @@ export const VenueAndSponsorsSection: React.FC = () => {
           </div>
         </CinemaReveal>
 
-        {/* Main Sponsor Composition */}
+        {/* Golden Sponsors and Director's Chair */}
         <CinemaReveal variant="fade">
-          <div className="
-            grid grid-cols-1
-            xl:grid-cols-[1.25fr_0.65fr_1.25fr]
-            gap-5 xl:gap-4
-            items-center
-          ">
-            {/* LEFT SIDE */}
-            <div className="grid grid-cols-2 gap-4 sm:gap-5 order-2 xl:order-1">
-              {leftSponsors.map((sponsor) => (
-                <SponsorCard
-                  key={sponsor.number}
-                  sponsor={sponsor}
-                />
-              ))}
+          <div
+            className="
+              grid grid-cols-1
+              xl:grid-cols-[1fr_0.9fr_1fr]
+              gap-6 xl:gap-5
+              items-center
+              max-w-[1250px] mx-auto
+            "
+          >
+
+            {/* LEFT: Shanthababu */}
+            <div className="order-2 xl:order-1 w-full max-w-[360px] mx-auto">
+              <SponsorCard sponsor={goldenSponsors[0]} />
             </div>
 
             {/* CENTRE: Director's Chair */}
-            <div className="
-              relative order-1 xl:order-2
-              min-h-[260px] sm:min-h-[320px] xl:min-h-[390px]
-              overflow-hidden
-            ">
+            <div
+              className="
+                relative order-1 xl:order-2
+                min-h-[260px] sm:min-h-[320px] xl:min-h-[390px]
+                overflow-hidden
+              "
+            >
               <div
                 className="absolute inset-0 bg-contain bg-center bg-no-repeat"
                 style={{
@@ -257,15 +229,11 @@ export const VenueAndSponsorsSection: React.FC = () => {
               </div>
             </div>
 
-            {/* RIGHT SIDE */}
-            <div className="grid grid-cols-2 gap-4 sm:gap-5 order-3">
-              {rightSponsors.map((sponsor) => (
-                <SponsorCard
-                  key={sponsor.number}
-                  sponsor={sponsor}
-                />
-              ))}
+            {/* RIGHT: Vishall */}
+            <div className="order-3 w-full max-w-[360px] mx-auto">
+              <SponsorCard sponsor={goldenSponsors[1]} />
             </div>
+
           </div>
         </CinemaReveal>
 
@@ -281,6 +249,7 @@ export const VenueAndSponsorsSection: React.FC = () => {
             </p>
           </div>
         </CinemaReveal>
+
       </div>
     </section>
   );

@@ -59,29 +59,7 @@ export const FooterCredits: React.FC = () => {
         ))}
       </div>
 
-      {/* Official Club Crests */}
-      <div className="space-y-5">
-        <p className="font-typewriter text-[11px] tracking-[0.34em] text-[#F2ECE1]/50 uppercase">
-          In Association With
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-10">
-          {eventConfig.organisingClubs.map((club) => (
-            <div
-              key={`${keyPrefix}-${club.id}`}
-              className="flex flex-col items-center gap-2.5"
-            >
-              <img
-                src={club.logoPath}
-                alt={club.fullName}
-                className="h-16 w-16 object-contain rounded-full border border-[#F2ECE1]/25"
-              />
-              <span className="font-typewriter text-xs tracking-[0.22em] text-[#F2ECE1]/75 uppercase">
-                {club.shortName}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      
 
       {/* Closing Fin Card */}
       <div className="space-y-3 pt-4">

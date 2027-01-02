@@ -13,8 +13,8 @@ export interface ProblemStatement {
 }
 
 export interface ProblemStatementsArenaProps {
-  onSelectProblem?: (ps: ProblemStatement) => void;
-  selectedCode?: string;
+  onSelectProblem?: (ps: ProblemStatement | null) => void;
+  selectedCode?: string | null;
   onContinue?: () => void;
 }
 
@@ -1076,7 +1076,7 @@ export const ProblemStatementsArena: React.FC<
     useState<string | null>(null);
   const [openSelected, setOpenSelected] = useState(false);
 
-  const activeCode = controlledCode ?? internalSelected;
+  const activeCode = controlledCode !== undefined ? controlledCode : internalSelected;
 
   const selectedProblem =
     PROBLEM_STATEMENTS.find((ps) => ps.code === activeCode) ?? null;
@@ -1112,6 +1112,12 @@ export const ProblemStatementsArena: React.FC<
     onSelectProblem?.(OPEN_INNOVATION_SELECTION);
   };
 
+  const deselectProblem = () => {
+    setInternalSelected(null);
+    setOpenSelected(false);
+    onSelectProblem?.(null);
+  };
+
   const goHome = () => {
     setPath('home');
     setActiveDomain(null);
@@ -1136,7 +1142,7 @@ export const ProblemStatementsArena: React.FC<
       className="relative isolate w-full overflow-hidden border-b-4 border-[#1A1814] py-14 sm:py-18"
     >
       <div
-        className="absolute inset-0 -z-20 bg-cover bg-center"
+        className="absolute inset-0 -z-20 bg-cover bg-center md:bg-fixed"
         style={{
           backgroundImage:
             "url('/assets/backgrounds/kollywood-poster-collage1.webp')",
@@ -1145,7 +1151,7 @@ export const ProblemStatementsArena: React.FC<
       />
 
       <div
-        className="absolute inset-0 -z-10 bg-black/75"
+        className="absolute inset-0 -z-10 bg-black/75 backdrop-blur-[1px]"
         aria-hidden="true"
       />
 
@@ -1402,7 +1408,7 @@ export const ProblemStatementsArena: React.FC<
             <p className="mb-4 text-sm leading-6 text-[#F2ECE1]/90">
               {industryPath === 'partners'
                 ? 'Choose an industry partner to explore their problem statements or view their profile.'
-                : 'Explore problem statements contributed by HACKIT alumni, drawing on practical experience from software and enterprise projects.'}
+                : 'Explore problem statements contributed by an alumni, drawing on practical experience from software and enterprise projects.'}
             </p>
 
             {industryPath === 'partners' && !selectedPartner && (
@@ -1556,14 +1562,6 @@ export const ProblemStatementsArena: React.FC<
                     >
                       READ FULL BRIEF →
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveContributor(ps.contributor)}
-                      className="mt-3 text-center text-xs font-bold tracking-[0.12em] text-[#E5A93C] hover:text-[#F2ECE1]"
-                    >
-                      VIEW CONTRIBUTOR →
-                    </button>
                   </article>
                 ))}
               </div>
@@ -1609,13 +1607,23 @@ export const ProblemStatementsArena: React.FC<
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={continueToRegistration}
-              className={ACTION}
-            >
-              REGISTER →
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={deselectProblem}
+                className="inline-flex items-center justify-center border border-[#5B0F18] bg-black/85 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#F2ECE1] transition-colors hover:border-[#E5A93C] hover:text-[#E5A93C]"
+              >
+                DESELECT
+              </button>
+
+              <button
+                type="button"
+                onClick={continueToRegistration}
+                className={ACTION}
+              >
+                REGISTER →
+              </button>
+            </div>
           </div>
         )}
       </div>
